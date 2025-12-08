@@ -11,9 +11,20 @@ nav {
     margin-left: 5%;
     margin-top: 2%;
 }
+.navbarBrandMobile {
+    font-size: 1.5rem;
+    text-decoration: none;
+    color: black;
+}
 
-.navbarBrand{
+.navbarBrandDesktop {
     font-size: 2rem;
     text-decoration: none;
     color: black;
+}
+
+.navbarToggle{
+    border: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
 }

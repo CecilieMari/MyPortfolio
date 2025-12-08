@@ -14,7 +14,7 @@ function Nav() {
       <nav className="navbar navbar-expand-lg mb-4">
         <div className="container-fluid">
           <button
-            className="navbar-toggler"
+            className={`navbar-toggler ${styles.navbarToggle}`}
             type="button"
             onClick={toggleNavbar}
             aria-controls="navbarNav"
@@ -25,7 +25,7 @@ function Nav() {
           </button>
 
           {/* Cecilie - bare synlig på mobile */}
-          <Link className={`${styles.navbarBrand} mx-auto d-lg-none`} to="/">
+          <Link className={`${styles.navbarBrandMobile} mx-auto d-lg-none`} to="/">
             Cecilie
           </Link>
 
@@ -53,14 +53,14 @@ function Nav() {
                   to="/Web"
                   onClick={() => setIsCollapsed(true)}
                 >
-                  Web
+                  Prosjekter
                 </Link>
               </li>
             </ul>
 
             {/* Cecilie - bare synlig på desktop */}
             <Link
-              className={`${styles.navbarBrand} mx-auto d-none d-lg-block`}
+              className={`${styles.navbarBrandDesktop} mx-auto d-none d-lg-block`}
               to="/"
             >
               Cecilie
@@ -87,7 +87,7 @@ function Nav() {
                   aria-expanded="false"
                   style={{ cursor: "pointer" }}
                 >
-                  Visuelle Øyeblikk
+                  Foto
                 </a>
                 <ul className="dropdown-menu">
                   <li>
