@@ -77,6 +77,15 @@ function Nav() {
                   Kontakt
                 </Link>
               </li>
+              <li className="nav-item">
+                <Link
+                  className="nav-link"
+                  to="/Blog"
+                  onClick={() => setIsCollapsed(true)}
+                >
+                  Blogg
+                </Link>
+              </li>
               <li className="nav-item dropdown">
                 {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
                 <a
