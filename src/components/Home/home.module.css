@@ -34,7 +34,7 @@
 
 .sosialLinks {
   display: flex;
-  margin-top: 2%; /* Legger til 2% topp margin */
+  margin-top: 2%;
   margin-bottom: 2%;
   justify-content: space-evenly;
 }
@@ -57,40 +57,15 @@
     color: black;
 }
 
-
-@media (max-width: 768px) {
-    .introSection .row {
-        text-align: center;
-    }
-}
-
-/* Mobile responsiv */
-@media (max-width: 480px) {
-  .introText {
-    font-size: 1rem;
-    width: 95%;
-  }
-  
-  .introWEB {
-    margin: 80px auto 0 auto;
-    padding: 0 20px;
-  }
-  
-  .introWEB h2 {
-    font-size: 1.5rem;
-  }
-  
-}
-
 .videoSection {
   position: relative;
   width: 100%;
-  height: 60vh; /* Redusert fra 100vh */
+  height: 60vh;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 5%;
+  margin-bottom: 0;
 }
 
 .fullWidthVideo {
@@ -102,59 +77,51 @@
   left: 0;
 }
 
-
-/* Responsive video for different screen sizes */
-@media (max-width: 1200px) {
-  .videoSection {
-    height: 50vh;
-  }
-  
-  .videoTitle {
-    font-size: 2.2rem;
-  }
+/* Tekst under video */
+.heroTextSection {
+  padding: 3rem 2rem;
+  background-color: white;
+  text-align: center;
 }
 
-@media (max-width: 768px) {
-  .videoSection {
-    height: 40vh;
-  }
-  
-  .videoTitle {
-    font-size: 1.8rem;
-  }
-  
-  .videoSubtitle {
-    font-size: 1.1rem;
-  }
+.heroSubtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 1rem;
+  letter-spacing: 1px;
 }
 
-@media (max-width: 480px) {
-  .videoSection {
-    height: 35vh;
-  }
-  
-  .videoTitle {
-    font-size: 1.5rem;
-  }
-  
-  .videoSubtitle {
-    font-size: 1rem;
-  }
+.heroDescription {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: #666;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.8;
 }
 
 .infoSection {
-  padding: 4rem 0;
   background-color: #f8f9fa;
 }
 
 .infoCard {
-  padding: 2rem 1rem;
+  padding: 2rem;
+  text-align: justify;
+  background-color: #f5f5f5;
+  transition: transform 0.3s ease;
+  position: relative;
+}
+
+.highlightCard {
+  background-color: white;
 }
 
 .infoTitle {
   font-family: 'Montserrat', sans-serif;
   font-size: 1.5rem;
-  font-weight: bold;
   margin-bottom: 1.5rem;
   color: #333;
   text-align: center;
@@ -166,6 +133,33 @@
   color: #666;
   max-width: 300px;
   margin: 0 auto;
+}
+
+.shortText {
+  display: inline;
+}
+
+.fullText {
+  display: none;
+}
+
+.readMore {
+  display: block;
+  text-align: right;
+  margin-top: 1rem;
+  text-decoration: none;
+  color: #333;
+  font-size: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.readMore:hover {
+  transform: translateX(5px);
+}
+
+.arrow {
+  font-size: 2rem;
+  font-weight: bold;
 }
 
 .imageTextSection {
@@ -183,7 +177,7 @@
 
 .textContainer {
   padding-left: 2rem;
-  align-self: flex-end;
+  align-self: flex-start;
 }
 
 .textTitle {
@@ -200,15 +194,94 @@
   max-width: 400px;
 }
 
-/* Mobile responsiv */
+/* Desktop view - min-width: 768px */
+@media (min-width: 768px) {
+  .infoCard,
+  .highlightCard {
+    background-color: transparent;
+  }
+
+  .shortText {
+    display: none;
+  }
+
+  .fullText {
+    display: inline;
+  }
+
+  .readMore {
+    display: none;
+  }
+}
+
+/* Tablet view - max-width: 1200px */
+@media (max-width: 1200px) {
+  .videoSection {
+    height: 50vh;
+  }
+  
+  .videoTitle {
+    font-size: 2.2rem;
+  }
+}
+
+/* Mobile view - max-width: 768px */
 @media (max-width: 768px) {
+  .introSection .row {
+    text-align: center;
+  }
+
+  .videoSection {
+    height: 40vh;
+  }
+
+  .heroTextSection {
+    padding: 2rem 1rem;
+  }
+
+  .heroSubtitle {
+    font-size: 1.3rem;
+  }
+
+  .heroDescription {
+    font-size: 1rem;
+  }
+
   .textContainer {
     padding-left: 0;
     padding-top: 2rem;
-    
   }
   
   .textTitle {
     font-size: 1.5rem;
+  }
+}
+
+/* Small mobile view - max-width: 480px */
+@media (max-width: 480px) {
+  .introText {
+    font-size: 1rem;
+    width: 95%;
+  }
+  
+  .introWEB {
+    margin: 80px auto 0 auto;
+    padding: 0 20px;
+  }
+  
+  .introWEB h2 {
+    font-size: 1.5rem;
+  }
+
+  .videoSection {
+    height: 35vh;
+  }
+
+  .heroSubtitle {
+    font-size: 1.2rem;
+  }
+
+  .heroDescription {
+    font-size: 0.95rem;
   }
 }

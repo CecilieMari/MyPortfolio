@@ -1,6 +1,6 @@
 import styles from "./home.module.css";
 import "bootstrap/dist/css/bootstrap.min.css";
-import { Link } from 'react-router-dom'; // Legg til denne importen
+import { Link } from 'react-router-dom';
 
 function Home() {
   return (
@@ -17,6 +17,20 @@ function Home() {
           <source src="/video/may-video.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
+      </section>
+
+      {/* Presentasjonstekst under video */}
+      <section className={styles.heroTextSection}>
+        <div className="container-fluid">
+          <div className="row">
+            <div className="col-md-12 text-center">
+              <p className={styles.heroSubtitle}>Frontend-utvikler & Webdesigner</p>
+              <p className={styles.heroDescription}>
+                Jeg skaper moderne, brukervennlige nettsider som kombinerer funksjonalitet med estetikk.
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section className={styles.introSection}>
@@ -53,25 +67,36 @@ function Home() {
             <div className="col-md-4">
               <div className={styles.infoCard}>
                 <h3 className={styles.infoTitle}>
-                  <Link to="/web">Web</Link>
+                  <Link to="/web">Prosjekter</Link>
                 </h3>
                 <p className={styles.infoText}>
                   Jeg har utdanning innen frontend-utvikling og elsker å
                   kombinere funksjon og estetikk.
                 </p>
+                <Link to="/web" className={styles.readMore}>
+                  <span className={styles.arrow}>→</span>
+                </Link>
               </div>
             </div>
             <div className="col-md-4">
-              <div className={styles.infoCard}>
+              <div className={`${styles.infoCard} ${styles.highlightCard}`}>
                 <h3 className={styles.infoTitle}>
-                  <Link to="/Photo/vietnamBilder">Visuelle Øyeblikk</Link>
+                  <Link to="/Photo/vietnamBilder">Foto</Link>
                 </h3>
                 <p className={styles.infoText}>
-                  Jeg liker å fange lyset slik det fanger – følelsene,
-                  stemningen og de små øyeblikkene som endrer seg med årstidene.
-                  Fra høstens varme toner til vinterens ro og sommerens myke
-                  glød.
+                  <span className={styles.shortText}>
+                    Jeg liker å fange lyset slik det fanger – følelsene og stemningen.
+                  </span>
+                  <span className={styles.fullText}>
+                    Jeg liker å fange lyset slik det fanger – følelsene,
+                    stemningen og de små øyeblikkene som endrer seg med årstidene.
+                    Fra høstens varme toner til vinterens ro og sommerens myke
+                    glød.
+                  </span>
                 </p>
+                <Link to="/Photo/vietnamBilder" className={styles.readMore}>
+                  <span className={styles.arrow}>→</span>
+                </Link>
               </div>
             </div>
             <div className="col-md-4">
@@ -80,10 +105,18 @@ function Home() {
                   <Link to="/Kontakt">Kontakt Meg</Link>
                 </h3>
                 <p className={styles.infoText}>
-                  Jeg er alltid åpen for nye samarbeid og kreative prosjekter.
-                  Har du et prosjekt du tror jeg vil passe til, eller ønsker å
-                  jobbe sammen — ta gjerne kontakt.
+                  <span className={styles.shortText}>
+                    Jeg er alltid åpen for nye samarbeid og kreative prosjekter.
+                  </span>
+                  <span className={styles.fullText}>
+                    Jeg er alltid åpen for nye samarbeid og kreative prosjekter.
+                    Har du et prosjekt du tror jeg vil passe til, eller ønsker å
+                    jobbe sammen — ta gjerne kontakt.
+                  </span>
                 </p>
+                <Link to="/Kontakt" className={styles.readMore}>
+                  <span className={styles.arrow}>→</span>
+                </Link>
               </div>
             </div>
           </div>

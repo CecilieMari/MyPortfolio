@@ -6,6 +6,7 @@ import VietnamBilder from "./components/Photo/vietnamBilder";
 import HøstTur from "./components/Photo/HøstTur";
 import KontaktMeg from "./components/Kontakt/KontaktMeg";
 import Holidaz from "./components/Web/Holidaz";
+import Blog from "./components/Blog/Blog";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
           <Route path="/Photo/høstTur" element={<HøstTur />} />
           <Route path="/Kontakt" element={<KontaktMeg />} />
           <Route path="/Web" element={<Holidaz />} />
+          <Route path="/Blog" element={<Blog />} />
         </Routes>
       </Layout>
     </Router>
