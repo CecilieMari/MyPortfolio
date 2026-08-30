@@ -1,199 +1,200 @@
 import Style from "./Aboutme.module.css";
 import "bootstrap/dist/css/bootstrap.min.css";
+import { Helmet } from 'react-helmet-async';
+import { Link } from "react-router-dom";
 
 function Aboutme() {
   return (
-    <div className={Style.aboutmeContainer}>
-      {/* Header med samme stil som andre sider */}
-      <div className="magazine-header py-4 mb-4">
-        <h2
-          className="display-4 fw-light mb-3 lh-sm magazine-title"
-          style={{
-            letterSpacing: "0.02em",
-            borderLeft: "6px solid #222",
-            paddingLeft: "1rem",
-            fontFamily: "Georgia, serif",
-          }}
-        >
-          Om Meg
-        </h2>
-        <p
-          className="lead text-secondary magazine-intro"
-          style={{
-            maxWidth: "700px",
-            margin: "0.5rem 0 0 0",
-            fontStyle: "italic",
-            fontFamily: "Georgia, serif",
-          }}
-        >
-          En kreativ sjel med lidenskap for design, utvikling og visuell
-          historiefortelling. Utforsk min reise fra grafisk design og håndverk
-          til frontend-utvikling.
-        </p>
-        <hr
-          className="my-4"
-          style={{
-            borderTop: "2px solid #222",
-            width: "80px",
-            marginLeft: "0",
-          }}
-        />
-      </div>
+    <>
+      <Helmet>
+        <title>Om Meg – Cecilie Monsen | Frontend-utvikler & Webdesigner</title>
+        <meta name="description" content="Lær mer om Cecilie Monsen, en kreativ frontend-utvikler og webdesigner med lidenskap for design, utvikling og visuell historiefortelling." />
+        <meta property="og:title" content="Om Meg – Cecilie Monsen" />
+        <meta property="og:description" content="En kreativ sjel med lidenskap for design, utvikling og visuell historiefortelling." />
+      </Helmet>
+      <div className={Style.aboutmeContainer}>
+        <div className={`container-fluid ${Style.contentWrap}`}>
 
-      <div className="container-fluid">
-        <div className="row align-items-center">
-          <div className="col-md-6">
-            <div className={Style.textContent}>
-              <p>
-                Jeg heter Cecilie, og er nyutdannet frontend-utvikler med
-                bakgrunn innen grafisk design og håndverk. Jeg har alltid vært
-                en kreativ sjel, fascinert av visuell kommunikasjon og prosessen
-                med å bringe ideer til liv.
-              </p>
-              <p>
-                Før jeg begynte å studere frontend, tok jeg et årsstudium i
-                grafisk design, og jeg har også fagbrev som skredder innen kjole
-                og drakt. Gjennom denne bakgrunnen har jeg lært verdien av
-                struktur, presisjon og håndverk — egenskaper jeg tar med meg inn
-                i det digitale arbeidet mitt.
+          {/* ===== INTRO MED BILDE ===== */}
+          <section className={Style.intro}>
+            <div>
+              <p className={`${Style.sectionLabel} ${Style.mono}`}>Om meg</p>
+              <h1 className={Style.introTitle}>Fra håndverk<br />til frontend.</h1>
+              <p className={Style.introText}>
+                En kreativ sjel med lidenskap for design, utvikling og visuell
+                historiefortelling. Utforsk min reise fra grafisk design og
+                håndverk til frontend-utvikling.
               </p>
             </div>
-          </div>
-          <div className="col-md-6">
-            <div className={Style.imageContent}>
+            <div className={Style.portraitFrame}>
+              <span className={`${Style.corner} ${Style.cornerTl}`}></span>
+              <span className={`${Style.corner} ${Style.cornerTr}`}></span>
+              <span className={`${Style.corner} ${Style.cornerBl}`}></span>
+              <span className={`${Style.corner} ${Style.cornerBr}`}></span>
+              <div className={`${Style.exif} ${Style.exifTopLeft} ${Style.mono}`}>
+                <span className={Style.recDot}></span>BERGEN, NO
+              </div>
+              <div className={`${Style.exif} ${Style.exifBottomRight} ${Style.mono}`}>
+                35MM · F/1.8
+              </div>
               <img
                 src="/image/_MG_5613.jpg"
                 alt="Speilbilde av en person og kamera i et vindu"
-                className={`img-fluid ${Style.aboutImage}`}
+                className={Style.portraitImg}
+                loading="lazy"
               />
             </div>
-          </div>
-        </div>
+          </section>
 
-        {/* Video og tekst seksjon */}
-        <div className="row align-items-center" style={{ marginTop: "4rem" }}>
-          <div className="col-md-6">
-            <div className={Style.videoContent}>
+          {/* ===== TRE FERDIGHETER ===== */}
+          <section className={Style.skillsSection}>
+            <div className={Style.roll}>
+              <div className={Style.frame}>
+                <div className={`${Style.frameNumber} ${Style.mono}`}>01 — Håndverk</div>
+                <h3 className={Style.frameTitle}>Skredder &amp; grafisk design</h3>
+                <p className={Style.frameText}>
+                  Fagbrev som skredder og årsstudium i grafisk design lærte meg
+                  presisjon — at detaljer og struktur er det som skiller "ok" fra "riktig".
+                </p>
+                <p className={Style.frameMeans}>
+                  For deg betyr det: <span>nøyaktig håndverk, ingen slurv i detaljene.</span>
+                </p>
+              </div>
+              <div className={Style.frame}>
+                <div className={`${Style.frameNumber} ${Style.mono}`}>02 — Design</div>
+                <h3 className={Style.frameTitle}>Designhøyskole, Danmark</h3>
+                <p className={Style.frameText}>
+                  Ett år med fordypning i designprosess og konseptutvikling —
+                  fra idé og skisse til ferdig resultat, med fokus på følelsen et uttrykk gir.
+                </p>
+                <p className={Style.frameMeans}>
+                  For deg betyr det: <span>et helhetlig design som føles som merkevaren din.</span>
+                </p>
+              </div>
+              <div className={Style.frame}>
+                <div className={`${Style.frameNumber} ${Style.mono}`}>03 — Frontend</div>
+                <h3 className={Style.frameTitle}>Frontend-utvikling</h3>
+                <p className={Style.frameText}>
+                  Den tekniske kompetansen som setter alt sammen — rene,
+                  funksjonelle nettsider som faktisk fungerer like bra som de ser ut.
+                </p>
+                <p className={Style.frameMeans}>
+                  For deg betyr det: <span>en nettside som er pen og fungerer i praksis.</span>
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* ===== FOTOGRAFI OG INSPIRASJON ===== */}
+          <section className={Style.split}>
+            <div className={Style.mediaFrame}>
+              <span className={`${Style.corner} ${Style.cornerTl}`}></span>
+              <span className={`${Style.corner} ${Style.cornerBr}`}></span>
+              <div className={`${Style.exif} ${Style.exifTopLeft} ${Style.mono}`}>
+                <span className={Style.recDot}></span>NATUR · VIDEO
+              </div>
               <video
-                className={Style.aboutVideo}
+                className={Style.mediaContent}
                 autoPlay
                 muted
                 loop
                 playsInline
+                preload="metadata"
               >
                 <source src="/video/soppvideo.mp4" type="video/mp4" />
-                Your browser does not support the video tag.
               </video>
             </div>
-          </div>
-          <div className="col-md-6">
-            <div className={Style.textContent}>
-              <h3 className={Style.sectionTitle}>Fotografi og inspirasjon</h3>
-              <p>
+            <div className={Style.splitText}>
+              <p className={`${Style.sectionLabel} ${Style.mono}`}>Bak kamera</p>
+              <h2 className={Style.splitTitle}>Fotografi &amp; inspirasjon</h2>
+              <p className={Style.splitBody}>
                 Utenfor design og kode finner jeg stor glede i fotografering og
                 det å fange øyeblikk fra hverdagen. Jeg elsker å utforske
                 naturens skiftende årstider, og hvordan lys, stemning og
-                detaljer kan fortelle små historier. Ofte deler jeg bilder og
-                korte videoer fra hverdagen eller reiser på Instagram — som en
-                måte å kombinere min interesse for visuell historiefortelling og
-                kreativ utforskning.
+                detaljer kan fortelle små historier.
+              </p>
+              <p className={Style.splitBody}>
+                Ofte deler jeg bilder og korte videoer fra hverdagen eller reiser
+                på Instagram — som en måte å kombinere min interesse for visuell
+                historiefortelling og kreativ utforskning.
               </p>
             </div>
-          </div>
-        </div>
+          </section>
 
-        <div className="row align-items-center" style={{ marginTop: "4rem" }}>
-          <div className="col-md-6">
-            <div className={Style.textContent}>
-              <h3 className={Style.sectionTitle}>Design og utvikling</h3>
-              <p>
+          {/* ===== DESIGN OG UTVIKLING ===== */}
+          <section className={`${Style.split} ${Style.splitReverse}`}>
+            <div className={Style.splitText}>
+              <p className={`${Style.sectionLabel} ${Style.mono}`}>Bakgrunn</p>
+              <h2 className={Style.splitTitle}>Design &amp; utvikling</h2>
+              <p className={Style.splitBody}>
                 Jeg har gått ett år ved Den Skandinaviske Designhøyskole i
                 Danmark, hvor jeg fordypet meg i designprosesser og
                 konseptutvikling. Der lærte jeg hvordan man tenker helhetlig om
-                design — fra idé og skisse til ferdig resultat — og hvordan man
-                formidler følelser gjennom visuelle uttrykk.
+                design — fra idé og skisse til ferdig resultat.
               </p>
-              <p>
+              <p className={Style.splitBody}>
                 I dag kombinerer jeg den erfaringen med min tekniske kompetanse
                 som frontend-utvikler, og jobber med å skape rene, funksjonelle
                 og estetiske brukeropplevelser.
               </p>
             </div>
-          </div>
-          <div className="col-md-6">
-            <div className={Style.imageContent}>
-              <img
-                src="/image/bilde cv.jpg"
-                alt="Sort-hvitt portrett av Cecilie Mari Monsen"
-                className={`img-fluid ${Style.aboutImage}`}
-              />
+            <div className={Style.mediaFrame}>
+              <span className={`${Style.corner} ${Style.cornerTl}`}></span>
+              <span className={`${Style.corner} ${Style.cornerBr}`}></span>
+              <div className={`${Style.exif} ${Style.exifTopLeft} ${Style.mono}`}>
+                PORTRETT · 2024
+              </div>
+           <img
+  src="/image/_MG_6357 (1).CR2.jpg"  // ← oppdater til riktig filnavn
+  alt="Portrett av Cecilie Mari Monsen"
+  className={Style.mediaContent}
+  loading="lazy"
+/>
             </div>
-          </div>
-        </div>
+          </section>
 
-        {/* Bilde og ikoner seksjon */}
-        <div className="row align-items-center" style={{ marginTop: "4rem" }}>
-          <div className="col-md-6">
-            <div className={Style.imageContent}>
+          {/* ===== VIETNAM + CTA ===== */}
+          <section className={Style.split}>
+            <div className={Style.mediaFrame}>
+              <span className={`${Style.corner} ${Style.cornerTl}`}></span>
+              <span className={`${Style.corner} ${Style.cornerBr}`}></span>
+              <div className={`${Style.exif} ${Style.exifTopLeft} ${Style.mono}`}>
+                VIETNAM · 2020
+              </div>
               <img
                 src="/image/07.jpg"
                 alt="To jenter som kjører motorsykkel gjennom Vietnam"
-                className={`img-fluid ${Style.aboutImage}`}
+                className={Style.mediaContent}
+                loading="lazy"
               />
             </div>
-          </div>
-          <div className="col-md-6">
-            <div className={Style.iconContainer}>
-              <div className={Style.iconRow}>
-                <div className={Style.iconItem}>
-                  <img
-                    src="/image/instagram-icon.png"
-                    alt="Instagram logo"
-                    className={Style.skillIcon}
-                  />
-                  <a
-                    href="https://www.instagram.com/ceciliemarim/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={Style.iconLink}
-                  >
-                    <h4 className={Style.iconTitle}>Instagram</h4>
-                  </a>
-                </div>
-                <div className={Style.iconItem}>
-                  <img
-                    src="/image/email-icon.png"
-                    alt="Email icon"
-                    className={Style.skillIcon}
-                  />
-                  <a
-                    href="mailto:ceciliemarimonse@gmail.com?subject=Henvendelse fra portfolio&body=Hei Cecilie,"
-                    className={Style.iconLink}
-                  >
-                    <h4 className={Style.iconTitle}>Kontakt meg</h4>
-                  </a>
-                </div>
-                <div className={Style.iconItem}>
-                  <img
-                    src="/image/linkedin-icon.png"
-                    alt="LinkedIn logo"
-                    className={Style.skillIcon}
-                  />
-                  <a
-                    href="https://www.linkedin.com/in/cecilie-monsen-b471662b7"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={Style.iconLink}
-                  >
-                    <h4 className={Style.iconTitle}>LinkedIn</h4>
-                  </a>
-                </div>
+            <div className={Style.splitText}>
+              <p className={`${Style.sectionLabel} ${Style.mono}`}>Tilgjengelig for nye prosjekter</p>
+              <h2 className={Style.splitTitle}>La oss jobbe sammen</h2>
+              <p className={Style.splitBody}>
+                Har du et prosjekt du tror jeg kan passe til — enten det er en
+                ny nettside, oppdatering av en eksisterende, eller foto og film
+                til merkevaren din — så ta gjerne kontakt.
+              </p>
+              <div className={Style.ctaRow}>
+                <Link to="/kontakt" className={`${Style.btn} ${Style.btnPrimary} ${Style.mono}`}>
+                  Ta kontakt
+                </Link>
+                <a
+                  href="https://www.instagram.com/ceciliemarim/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${Style.btn} ${Style.btnSecondary} ${Style.mono}`}
+                >
+                  Instagram
+                </a>
               </div>
             </div>
-          </div>
+          </section>
+
         </div>
       </div>
-    </div>
+    </>
   );
 }
 export default Aboutme;

@@ -11,8 +11,15 @@ function Nav() {
 
   return (
     <div className={styles.navbar}>
-      <nav className="navbar navbar-expand-lg mb-4">
-        <div className="container-fluid">
+      <nav className="navbar navbar-expand-lg">
+        <div className={`container-fluid ${styles.contentWrap}`}>
+
+          {/* Logo - alltid synlig, venstre side */}
+          <Link className={styles.logo} to="/" onClick={() => setIsCollapsed(true)}>
+            Cecilie Mari's
+            <span>WEB STUDIO</span>
+          </Link>
+
           <button
             className={`navbar-toggler ${styles.navbarToggle}`}
             type="button"
@@ -24,24 +31,15 @@ function Nav() {
             <span className="navbar-toggler-icon"></span>
           </button>
 
-          {/* Cecilie - bare synlig på mobile */}
-          <Link className={`${styles.navbarBrandMobile} mx-auto d-lg-none`} to="/">
-            Cecilie
-          </Link>
-
-          {/* Tom div for å balansere layout på mobile */}
-          <div className="d-lg-none" style={{ width: "42px" }}></div>
-
           <div
-            className={`collapse navbar-collapse ${!isCollapsed ? "show" : ""}`}
+            className={`collapse navbar-collapse ${styles.navCollapse} ${!isCollapsed ? "show" : ""}`}
             id="navbarNav"
           >
-            {/* Venstre side linker */}
-            <ul className="navbar-nav me-auto">
+            <ul className={`navbar-nav ms-auto ${styles.navList}`}>
               <li className="nav-item">
                 <Link
-                  className="nav-link"
-                  to="/About"
+                  className={`nav-link ${styles.navLink}`}
+                  to="/about"
                   onClick={() => setIsCollapsed(true)}
                 >
                   Meg
@@ -49,29 +47,17 @@ function Nav() {
               </li>
               <li className="nav-item">
                 <Link
-                  className="nav-link"
-                  to="/Web"
+                  className={`nav-link ${styles.navLink}`}
+                  to="/prosjekter"
                   onClick={() => setIsCollapsed(true)}
                 >
                   Prosjekter
                 </Link>
               </li>
-            </ul>
-
-            {/* Cecilie - bare synlig på desktop */}
-            <Link
-              className={`${styles.navbarBrandDesktop} mx-auto d-none d-lg-block`}
-              to="/"
-            >
-              Cecilie
-            </Link>
-
-            {/* Høyre side linker */}
-            <ul className="navbar-nav ms-auto">
               <li className="nav-item">
                 <Link
-                  className="nav-link"
-                  to="/Kontakt"
+                  className={`nav-link ${styles.navLink}`}
+                  to="/kontakt"
                   onClick={() => setIsCollapsed(true)}
                 >
                   Kontakt
@@ -79,17 +65,17 @@ function Nav() {
               </li>
               <li className="nav-item">
                 <Link
-                  className="nav-link"
-                  to="/Blog"
+                  className={`nav-link ${styles.navLink}`}
+                  to="/blog"
                   onClick={() => setIsCollapsed(true)}
                 >
-                  Blogg
+                  Bak kulissene
                 </Link>
               </li>
-              <li className="nav-item dropdown">
+              <li className={`nav-item dropdown ${styles.dropdown}`}>
                 {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
                 <a
-                  className="nav-link dropdown-toggle"
+                  className={`nav-link dropdown-toggle ${styles.navLink}`}
                   href="#"
                   role="button"
                   data-bs-toggle="dropdown"
@@ -98,11 +84,11 @@ function Nav() {
                 >
                   Foto
                 </a>
-                <ul className="dropdown-menu">
+                <ul className={`dropdown-menu ${styles.dropdownMenu}`}>
                   <li>
                     <Link
-                      className="dropdown-item"
-                      to="/Photo/høstTur"
+                      className={`dropdown-item ${styles.dropdownItem}`}
+                      to="/photo/høsttur"
                       onClick={() => setIsCollapsed(true)}
                     >
                       Høst Tur
@@ -110,8 +96,8 @@ function Nav() {
                   </li>
                   <li>
                     <Link
-                      className="dropdown-item"
-                      to="/Photo/vietnamBilder"
+                      className={`dropdown-item ${styles.dropdownItem}`}
+                      to="/photo/vietnambilder"
                       onClick={() => setIsCollapsed(true)}
                     >
                       Vietnam

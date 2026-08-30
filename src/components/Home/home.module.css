@@ -80,7 +80,6 @@
 /* Tekst under video */
 .heroTextSection {
   padding: 3rem 2rem;
-  background-color: white;
   text-align: center;
 }
 
@@ -103,9 +102,7 @@
   line-height: 1.8;
 }
 
-.infoSection {
-  background-color: #f8f9fa;
-}
+
 
 .infoCard {
   padding: 2rem;
@@ -164,7 +161,6 @@
 
 .imageTextSection {
   padding: 4rem 2rem;
-  background-color: white;
   margin: auto;
 }
 
@@ -284,4 +280,412 @@
   .heroDescription {
     font-size: 0.95rem;
   }
+}
+
+/* ============================================
+   NYE VIEWFINDER-STILER — legg til i home.module.css
+   Forutsetter at :root{ --paper, --ink, --sage, --mauve, --gold, --mist }
+   er definert globalt i index.css
+============================================ */
+
+.mono {
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ===== HERO / VIDEO MED VIEWFINDER ===== */
+.heroFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.fullWidthVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.05) 35%, rgba(0,0,0,0.45) 100%);
+  pointer-events: none;
+}
+
+.corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--paper);
+  opacity: 0.85;
+  z-index: 2;
+}
+.cornerTl { top: 18px; left: 18px; border-right: none; border-bottom: none; }
+.cornerTr { top: 18px; right: 18px; border-left: none; border-bottom: none; }
+.cornerBl { bottom: 18px; left: 18px; border-right: none; border-top: none; }
+.cornerBr { bottom: 18px; right: 18px; border-left: none; border-top: none; }
+
+.exif {
+  position: absolute;
+  color: var(--paper);
+  font-size: 0.65rem;
+  z-index: 2;
+}
+.exifTopLeft { top: 30px; left: 30px; }
+.exifTopRight { top: 30px; right: 30px; text-align: right; }
+.exifBottomRight { bottom: 30px; right: 30px; text-align: right; }
+
+.recDot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mauve);
+  margin-right: 6px;
+  vertical-align: middle;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.heroOverlayText {
+  position: absolute;
+  z-index: 2;
+  left: 30px;
+  right: 30px;
+  bottom: 60px;
+  color: var(--paper);
+}
+.heroTitle {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 5.5vw, 4rem);
+  line-height: 1.12;
+  max-width: 16ch;
+  margin: 0;
+}
+@media (min-width: 760px) {
+  .heroOverlayText { bottom: 80px; left: 48px; }
+}
+
+/* ===== HERO TEXT UNDER VIDEO ===== */
+.heroTextSection {
+  padding: 56px 24px 32px;
+}
+.sectionLabel {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  color: var(--sage);
+  margin-bottom: 12px;
+}
+.heroDescription {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  max-width: 46ch;
+  margin: 0 auto 28px;
+  color: var(--ink);
+}
+.heroCta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.btn {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 14px 26px;
+  border-radius: 2px;
+  display: inline-block;
+  transition: transform 0.25s ease;
+  white-space: nowrap;
+}
+.btnPrimary { background: var(--ink); color: var(--paper); }
+.btnSecondary { border: 1px solid var(--ink); color: var(--ink); }
+.btn:hover { transform: translateY(-2px); }
+
+/* ===== TRE KOLONNER SOM FILMRULL ===== */
+.roll {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  margin-top: 24px;
+}
+@media (min-width: 760px) {
+  .roll { grid-template-columns: repeat(3, 1fr); }
+}
+.frame {
+  background: var(--paper);
+  padding: 32px 28px;
+}
+.frameHighlight {
+  background: var(--mist);
+}
+.frameNumber {
+  font-size: 0.7rem;
+  color: var(--mauve);
+  letter-spacing: 0.15em;
+  margin-bottom: 12px;
+}
+.readMore {
+  color: var(--ink);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.arrow {
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+.readMore:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* ===== BILDE I VIEWFINDER-RAMME ===== */
+.photoFrame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.photoFrame .corner {
+  border-color: var(--paper);
+}
+.photoFrame .exif {
+  color: var(--paper);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+/* ============================================
+   "TO MÅTER Å JOBBE SAMMEN" — legg til i home.module.css
+============================================ */
+
+.servicesTitle {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  margin: 4px 0 32px;
+}
+
+.paths {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+}
+@media (min-width: 760px) {
+  .paths {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.path {
+  background: var(--paper);
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pathTag {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--mauve);
+  margin-bottom: 18px;
+}
+
+.pathTitle {
+  font-family: 'Newsreader', serif;
+  font-weight: 500;
+  font-size: 1.6rem;
+  margin: 0 0 14px;
+}
+
+.pathText {
+  color: #5b5e51;
+  margin-bottom: 28px;
+}
+
+.pathList {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+}
+.pathList li {
+  font-size: 0.9rem;
+  color: #5b5e51;
+  padding: 10px 0;
+  border-top: 1px solid var(--mist);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.pathList li .mono {
+  font-size: 0.65rem;
+  color: var(--sage);
+  white-space: nowrap;
+}
+
+/* btnSecondary finnes sannsynligvis allerede fra hero,
+   men her er den i tilfelle: */
+.btnSecondary {
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 14px 26px;
+  border-radius: 2px;
+  display: inline-block;
+  text-align: center;
+  margin-top: auto;
+  transition: transform 0.25s ease;
+}
+.btnSecondary:hover {
+  transform: translateY(-2px);
+  color: var(--ink);
+}
+.contentWrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ============================================
+   "FRA IDÉ TIL FERDIG LEVERING" + TILBAKEMELDINGER
+   — legg til i home.module.css
+============================================ */
+
+.processSection {
+  padding: 64px 0;
+}
+
+.frameTitle {
+  font-family: 'Newsreader', serif;
+  font-weight: 500;
+  font-size: 1.25rem;
+  margin: 16px 0 8px;
+}
+.frameText {
+  font-size: 0.9rem;
+  color: #5b5e51;
+  margin: 0;
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonialSection {
+  padding: 0 0 64px;
+}
+
+.testimonials {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 760px) {
+  .testimonials {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.testimonial {
+  border: 1px solid var(--ink);
+  padding: 32px;
+  border-radius: 2px;
+  position: relative;
+}
+
+.quote {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  margin: 0 0 20px;
+}
+
+.who {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--sage);
+}
+
+.frameTag {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 0.6rem;
+  color: var(--mauve);
+}
+
+.testimonial.placeholder {
+  border-style: dashed;
+  color: #9a9d8f;
+}
+.testimonial.placeholder .quote {
+  color: #9a9d8f;
+}
+.testimonial.placeholder .who {
+  color: #9a9d8f;
+}
+/* ============================================
+   OPPDATERING: TRE SPOR I STEDET FOR TO
+   — legg til i home.module.css (overstyrer .paths pga senere i filen)
+============================================ */
+
+.paths {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+}
+@media (min-width: 760px) {
+  .paths {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* litt mindre padding og tittel-størrelse så tre kolonner får plass */
+.path {
+  background: var(--paper);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pathTitle {
+  font-family: 'Newsreader', serif;
+  font-weight: 500;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  margin: 0 0 12px;
+}
+
+.pathText {
+  color: #5b5e51;
+  font-size: 0.92rem;
+  margin-bottom: 24px;
+}
+
+.pathList li {
+  font-size: 0.85rem;
 }

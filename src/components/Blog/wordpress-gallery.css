@@ -1,0 +1,235 @@
+/* ========================================
+   WORDPRESS GUTENBERG BLOKKER - KOMPLETT
+   ======================================== */
+
+/* GALLERI - Standard WordPress layout (ikke masonry) */
+figure.wp-block-gallery.has-nested-images {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 1rem !important;
+  margin: 2rem 0 !important;
+  padding: 0 !important;
+  background: none !important;
+}
+
+figure.wp-block-gallery.has-nested-images figure.wp-block-image {
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1) !important;
+  transition: transform 0.3s ease !important;
+  background: none !important;
+}
+
+figure.wp-block-gallery.has-nested-images figure.wp-block-image:hover {
+  transform: translateY(-4px) !important;
+}
+
+figure.wp-block-gallery.has-nested-images img {
+  width: 100% !important;
+  height: auto !important;
+  object-fit: cover !important;
+  display: block !important;
+  border-radius: 8px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* MEDIA & TEXT - Bilde og tekst side ved side */
+.wp-block-media-text {
+  display: grid !important;
+  grid-template-columns: 50% 1fr !important;
+  gap: 2rem !important;
+  align-items: center !important;
+  margin: 2rem 0 !important;
+}
+
+.wp-block-media-text.has-media-on-the-right {
+  grid-template-columns: 1fr 50% !important;
+}
+
+.wp-block-media-text__media {
+  margin: 0 !important;
+}
+
+.wp-block-media-text__media img {
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 8px !important;
+  display: block !important;
+}
+
+.wp-block-media-text__content {
+  padding: 0 !important;
+}
+
+/* COLUMNS - Kolonner */
+.wp-block-columns {
+  display: flex !important;
+  gap: 2rem !important;
+  margin: 2rem 0 !important;
+  flex-wrap: wrap !important;
+}
+
+.wp-block-column {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+/* IMAGE - Enkeltstående bilder med justering */
+figure.wp-block-image.alignleft {
+  float: left !important;
+  margin: 0.5rem 2rem 1rem 0 !important;
+  max-width: 50% !important;
+}
+
+figure.wp-block-image.alignright {
+  float: right !important;
+  margin: 0.5rem 0 1rem 2rem !important;
+  max-width: 50% !important;
+}
+
+figure.wp-block-image.aligncenter {
+  margin: 2rem auto !important;
+  text-align: center !important;
+}
+
+figure.wp-block-image.alignwide {
+  margin: 2rem 0 !important;
+  max-width: 100% !important;
+}
+
+/* GROUP - Gruppering av innhold */
+.wp-block-group {
+  margin: 2rem 0 !important;
+  padding: 2rem !important;
+  border-radius: 8px !important;
+}
+
+.wp-block-group.has-background {
+  background-color: #f5f5f5 !important;
+}
+
+/* COVER - Cover/hero bilde med tekst */
+.wp-block-cover {
+  position: relative !important;
+  min-height: 400px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 2rem 0 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+
+.wp-block-cover__inner-container {
+  position: relative !important;
+  z-index: 2 !important;
+  color: white !important;
+  text-align: center !important;
+  padding: 2rem !important;
+}
+
+/* RESPONSIVE - Mobil tilpasning */
+@media (max-width: 768px) {
+  /* Galleri: 2 kolonner */
+  figure.wp-block-gallery.has-nested-images {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.8rem !important;
+  }
+  
+  /* Media & Text: Stables vertikalt */
+  .wp-block-media-text,
+  .wp-block-media-text.has-media-on-the-right {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+  
+  /* Columns: Stables vertikalt */
+  .wp-block-columns {
+    flex-direction: column !important;
+    gap: 1rem !important;
+  }
+  
+  /* Bilder: Full bredde på mobil */
+  figure.wp-block-image.alignleft,
+  figure.wp-block-image.alignright {
+    float: none !important;
+    margin: 1rem auto !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Galleri: 1 kolonne */
+  figure.wp-block-gallery.has-nested-images {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .wp-block-cover {
+    min-height: 300px !important;
+  }
+}
+
+/* ============================================
+   TILLEGG — matcher viewfinder-designet
+   Legg til på slutten av wordpress-gallery.css
+============================================ */
+
+/* Tekst inne i blogginnlegg */
+.blogPostContent p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #5b5e51;
+  margin-bottom: 1.2rem;
+}
+
+.blogPostContent h2 {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.8rem;
+  color: var(--ink);
+  margin: 2.5rem 0 1rem;
+}
+
+.blogPostContent h3 {
+  font-family: 'Newsreader', serif;
+  font-weight: 500;
+  font-size: 1.3rem;
+  color: var(--ink);
+  margin: 2rem 0 0.8rem;
+}
+
+/* Figcaption under bilder */
+.blogPostContent figcaption,
+.wp-block-image figcaption {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--sage);
+  margin-top: 8px;
+  text-transform: uppercase;
+}
+
+/* Avrunding → 2px (matcher resten av designet) */
+figure.wp-block-gallery.has-nested-images figure.wp-block-image,
+figure.wp-block-gallery.has-nested-images img,
+.wp-block-media-text__media img,
+.wp-block-cover,
+.wp-block-group {
+  border-radius: 2px !important;
+}
+
+/* Hover på galleri-bilder → subtil, ikke løft */
+figure.wp-block-gallery.has-nested-images figure.wp-block-image:hover {
+  transform: none !important;
+  box-shadow: 0 2px 12px rgba(41,43,34,0.15) !important;
+}
+
+/* Gruppe-bakgrunn → paper-farge */
+.wp-block-group.has-background {
+  background-color: var(--mist) !important;
+}

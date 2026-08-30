@@ -7,6 +7,11 @@ import HøstTur from "./components/Photo/HøstTur";
 import KontaktMeg from "./components/Kontakt/KontaktMeg";
 import Holidaz from "./components/Web/Holidaz";
 import Blog from "./components/Blog/Blog";
+import BlogPost from "./components/Blog/BlogPost";
+import Prosjekter from "./components/Prosjekter/Prosjekter";
+import StenematGlede from "./components/Web/StenematGlede";
+import ShrDesignbyra from "./components/Web/ShrDesignbyra";
+import BergenBymuseum from "./components/Web/BergenBymuseum";
 
 function App() {
   return (
@@ -14,12 +19,18 @@ function App() {
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/About" element={<Aboutme />} />
-          <Route path="/Photo/vietnamBilder" element={<VietnamBilder />} />
-          <Route path="/Photo/høstTur" element={<HøstTur />} />
-          <Route path="/Kontakt" element={<KontaktMeg />} />
-          <Route path="/Web" element={<Holidaz />} />
-          <Route path="/Blog" element={<Blog />} />
+          <Route path="/about" element={<Aboutme />} />
+          <Route path="/photo/vietnambilder" element={<VietnamBilder />} />
+          <Route path="/photo/høsttur" element={<HøstTur />} />
+          <Route path="/kontakt" element={<KontaktMeg />} />
+          <Route path="/prosjekter" element={<Prosjekter />} />
+          <Route path="/web" element={<Holidaz />} />
+          <Route path="/web/holidaz" element={<Holidaz />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/web/stenematglede" element={<StenematGlede />} />
+          <Route path="/web/shrdesignbyra" element={<ShrDesignbyra />} />
+          <Route path="/web/bergenbymuseum" element={<BergenBymuseum />} />
         </Routes>
       </Layout>
     </Router>
