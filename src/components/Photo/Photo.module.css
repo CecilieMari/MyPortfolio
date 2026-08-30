@@ -184,3 +184,88 @@
   .img-card.size-m  img{ min-height: 420px; }
   .img-card.size-s  img{ min-height: 260px; }
 }
+
+/* ============================================
+   PHOTO PAGE HEADER — legg til på slutten
+============================================ */
+
+.mono {
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.intro {
+  padding: 24px 0 40px;
+}
+
+.sectionLabel {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  color: var(--sage);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.introTitle {
+  font-family: 'Newsreader', serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  line-height: 1.1;
+  margin: 0 0 16px;
+  color: var(--ink);
+}
+
+.introText {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  color: #5b5e51;
+  max-width: 60ch;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.introRule {
+  border: none;
+  border-top: 1px solid var(--mist);
+  width: 80px;
+  margin: 24px 0 0;
+}
+
+.loadMoreBtn {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  padding: 13px 28px;
+  border-radius: 2px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.loadMoreBtn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.lightboxBtn {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  padding: 10px 20px;
+  border-radius: 2px;
+  border: none;
+  background: var(--ink);
+  color: var(--paper);
+  cursor: pointer;
+}
+.lightboxBtnOutline {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  padding: 10px 20px;
+  border-radius: 2px;
+  border: 1px solid var(--paper);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+}

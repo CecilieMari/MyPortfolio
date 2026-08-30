@@ -1,0 +1,356 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=DM+Sans:wght@400;500&family=Space+Mono:wght@400;700&display=swap');
+
+.mono {
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.blogContainer {
+  padding-bottom: 80px;
+}
+
+.contentWrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.sectionLabel {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  color: var(--sage);
+  margin-bottom: 12px;
+}
+
+/* ===== INTRO ===== */
+.intro {
+  padding: 48px 0 48px;
+}
+
+.introTitle {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  line-height: 1.15;
+  margin: 0 0 16px;
+  color: var(--ink);
+}
+
+.introText {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  color: #5b5e51;
+  max-width: 50ch;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ===== BLOGG SEKSJON ===== */
+.blogSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.loading, .error, .noPosts {
+  padding: 40px 0;
+  color: #5b5e51;
+  font-size: 0.9rem;
+}
+
+/* ===== BLOGG INNLEGG ===== */
+.blogPost {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  border-top: 1px solid var(--mist);
+  padding: 48px 0;
+}
+@media (min-width: 760px) {
+  .blogPost {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 48px;
+    align-items: center;
+  }
+  /* Alternér bilde/tekst annenhver */
+  .blogPost:nth-child(even) .imageLink {
+    order: 2;
+  }
+  .blogPost:nth-child(even) .blogPostContent {
+    order: 1;
+  }
+}
+
+/* ===== BILDE I VIEWFINDER ===== */
+.imageLink {
+  display: block;
+  text-decoration: none;
+}
+
+.imageFrame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--mist);
+}
+
+.blogPostImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.imageLink:hover .blogPostImage {
+  transform: scale(1.03);
+}
+
+.corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--paper);
+  opacity: 0.85;
+  z-index: 2;
+}
+.cornerTl { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+.cornerBr { bottom: 12px; right: 12px; border-left: none; border-top: none; }
+
+.exif {
+  position: absolute;
+  color: var(--paper);
+  font-size: 0.58rem;
+  z-index: 2;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+.exifTopLeft { top: 18px; left: 18px; }
+.exifBottomRight { bottom: 18px; right: 18px; text-align: right; }
+
+.recDot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--mauve);
+  margin-right: 5px;
+  vertical-align: middle;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+/* ===== BLOGG TEKST ===== */
+.blogPostContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.postMeta {
+  font-size: 0.65rem;
+  color: var(--sage);
+  letter-spacing: 0.15em;
+  margin-bottom: 12px;
+}
+
+.blogPostTitle {
+  font-family: 'Newsreader', serif;
+  font-weight: 400;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 0 0 16px;
+}
+
+.blogPostExcerpt {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  color: #5b5e51;
+  line-height: 1.7;
+  margin: 0 0 24px;
+}
+
+.blogPostExcerpt p {
+  margin: 0;
+}
+
+.readMoreLink {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+}
+.readMoreLink:hover {
+  color: var(--sage);
+}
+.arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.readMoreLink:hover .arrow {
+  transform: translateX(4px);
+}
+
+/* ============================================
+   BLOGPOST — legg til på slutten av Blog.module.css
+============================================ */
+
+/* ===== TILBAKE-KNAPP ===== */
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--sage);
+  text-decoration: none;
+  margin: 32px 0 40px;
+  transition: color 0.2s ease;
+}
+.backBtn:hover {
+  color: var(--ink);
+}
+
+/* ===== BLOGG POST FULL ===== */
+.blogPostFull {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-bottom: 80px;
+}
+
+/* ===== POST HEADER ===== */
+.postHeader {
+  margin-bottom: 32px;
+}
+
+.postMeta {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--sage);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.recDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mauve);
+  animation: pulse 2s infinite;
+  flex-shrink: 0;
+}
+
+.blogPostTitleFull {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* ===== FEATURED IMAGE I VIEWFINDER ===== */
+.featuredFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--mist);
+  margin-bottom: 48px;
+}
+
+.featuredImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--paper);
+  opacity: 0.85;
+  z-index: 2;
+}
+.cornerTl { top: 12px; left: 12px; border-right: none; border-bottom: none; }
+.cornerTr { top: 12px; right: 12px; border-left: none; border-bottom: none; }
+.cornerBl { bottom: 12px; left: 12px; border-right: none; border-top: none; }
+.cornerBr { bottom: 12px; right: 12px; border-left: none; border-top: none; }
+
+.exif {
+  position: absolute;
+  color: var(--paper);
+  font-size: 0.6rem;
+  z-index: 2;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+.exifBottomRight { bottom: 16px; right: 16px; text-align: right; }
+
+/* ===== BLOGG INNHOLD (WordPress tekst) ===== */
+.blogPostContent {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: #5b5e51;
+}
+
+.blogPostContent p {
+  margin-bottom: 1.4rem;
+}
+
+.blogPostContent h2 {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.8rem;
+  color: var(--ink);
+  margin: 2.5rem 0 1rem;
+  line-height: 1.3;
+}
+
+.blogPostContent h3 {
+  font-family: 'Newsreader', serif;
+  font-weight: 500;
+  font-size: 1.3rem;
+  color: var(--ink);
+  margin: 2rem 0 0.8rem;
+}
+
+.blogPostContent a {
+  color: var(--sage);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.blogPostContent a:hover {
+  color: var(--ink);
+}
+
+.blogPostContent blockquote {
+  border-left: 3px solid var(--mauve);
+  padding-left: 20px;
+  margin: 2rem 0;
+  font-style: italic;
+  color: var(--ink);
+}
+
+/* ===== POST FOOTER ===== */
+.postFooter {
+  border-top: 1px solid var(--mist);
+  padding-top: 32px;
+  margin-top: 48px;
+}

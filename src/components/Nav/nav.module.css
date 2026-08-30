@@ -1,30 +1,108 @@
-nav {
-    background-color: white;
-    color: black;
-    padding: 1rem;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-    font-family: Montserrat, sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@1,6..72,400&family=Space+Mono:wght@400&display=swap');
+
+.navbar {
+  background: var(--paper);
+  border-bottom: 1px solid var(--mist);
 }
 
-.navbar{
-    margin-right: 5%;
-    margin-left: 5%;
-    margin-top: 2%;
-}
-.navbarBrandMobile {
-    font-size: 1.5rem;
-    text-decoration: none;
-    color: black;
+.navbar :global(.navbar) {
+  padding-top: 18px;
+  padding-bottom: 18px;
+  margin-bottom: 0;
 }
 
-.navbarBrandDesktop {
-    font-size: 2rem;
-    text-decoration: none;
-    color: black;
+.contentWrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
 }
 
-.navbarToggle{
-    border: none !important;
-    background-color: transparent !important;
-    box-shadow: none !important;
+/* ===== LOGO ===== */
+.logo {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.4rem;
+  line-height: 1.1;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  text-decoration: none;
+}
+.logo span {
+  font-family: 'Space Mono', monospace;
+  font-style: normal;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  color: var(--sage);
+  margin-top: 2px;
+}
+.logo:hover {
+  color: var(--ink);
+}
+
+/* ===== TOGGLE (mobil) ===== */
+.navbarToggle {
+  border: 1px solid var(--ink) !important;
+  border-radius: 2px !important;
+  padding: 6px 10px !important;
+}
+.navbarToggle:focus {
+  box-shadow: none !important;
+}
+
+/* ===== NAV LINKS ===== */
+.navList {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+
+.navLink {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink) !important;
+  padding: 0 !important;
+}
+.navLink:hover,
+.navLink:focus {
+  color: var(--sage) !important;
+}
+
+/* ===== DROPDOWN ===== */
+.dropdownMenu {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  margin-top: 8px;
+}
+.dropdownItem {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.dropdownItem:hover,
+.dropdownItem:focus {
+  background: var(--mist);
+  color: var(--ink);
+}
+
+/* ===== MOBIL ===== */
+@media (max-width: 991px) {
+  .navCollapse {
+    margin-top: 16px;
+  }
+  .navList {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
 }

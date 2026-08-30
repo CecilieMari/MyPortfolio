@@ -1,0 +1,97 @@
+/* ============================================
+   STENE MATGLEDE — legg til på slutten av Web.module.css
+============================================ */
+
+.clientSection {
+  padding: 48px 0;
+  border-top: 1px solid var(--mist);
+}
+
+.clientInfo {
+  max-width: 600px;
+}
+
+.clientTitle {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin: 0 0 16px;
+  color: var(--ink);
+}
+
+.clientText {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  color: #5b5e51;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.clientLink {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--sage);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.clientLink:hover {
+  color: var(--ink);
+}
+
+/* ===== REELS GRID ===== */
+.reelsSection {
+  padding: 48px 0 80px;
+  border-top: 1px solid var(--mist);
+}
+
+.reelsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 64px;
+}
+@media (min-width: 760px) {
+  .reelsGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+}
+
+.reelItem {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Reel placeholder (9:16 vertikal) */
+.reelPlaceholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, var(--sage) 0%, var(--ink) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reelInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reelTittel {
+  font-family: 'Newsreader', serif;
+  font-weight: 400;
+  font-size: 1.6rem;
+  margin: 0;
+  color: var(--ink);
+}
+
+.reelBeskrivelse {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  color: #5b5e51;
+  line-height: 1.7;
+  margin: 0 0 8px;
+}

@@ -3,14 +3,18 @@ import { motion, AnimatePresence } from "framer-motion";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./masonry.css";
 import { høstTurImages } from "../img/høstTur.image.js";
+import { Helmet } from 'react-helmet-async';
+import styles from "./Photo.module.css";
 
 export default function HøstTur() {
   const [active, setActive] = useState(null);
+  const [visibleCount, setVisibleCount] = useState(12);
   const open = (i) => setActive(i);
   const close = () => setActive(null);
   const next = () => setActive((i) => (i + 1) % høstTurImages.length);
   const prev = () =>
     setActive((i) => (i - 1 + høstTurImages.length) % høstTurImages.length);
+  const loadMore = () => setVisibleCount((prev) => prev + 12);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -22,117 +26,103 @@ export default function HøstTur() {
     show: { opacity: 1, y: 0, transition: { duration: 0.28 } },
   };
 
+  const visibleImages = høstTurImages.filter((_, i) => i < visibleCount);
+
   return (
-    <div className="container py-4">
-      {/* Header */}
-      <div className="magazine-header py-4 mb-4">
-        <h2
-          className="display-4 fw-light mb-3 lh-sm magazine-title"
-          style={{
-            letterSpacing: "0.02em",
-            borderLeft: "6px solid #222",
-            paddingLeft: "1rem",
-            fontFamily: "Georgia, serif",
-          }}
-        >
-          Høst tur
-        </h2>
-        <p
-          className="lead text-secondary magazine-intro"
-          style={{
-            maxWidth: "700px",
-            margin: "0.5rem 0 0 0",
-            fontStyle: "italic",
-            fontFamily: "Georgia, serif",
-          }}
-        >
-          Denne serien er en stille utforskning av naturen og årstidens
-          stemning. Jeg har alltid elsket høsten — den dempede varmen,
-          teksturene, luften som føles både rolig og levende. Hvert bilde, enten
-          det er stillestående eller i bevegelse, fanger et flyktig øyeblikk:
-          lys gjennom løv, pust i den kalde luften, et hint av forandring. Noen
-          øyeblikk beveger seg — korte levende bilder, bare noen sekunder lange
-          — men nok til å bære selve rytmen av høsten.
-        </p>
-        <hr
-          className="my-4"
-          style={{
-            borderTop: "2px solid #222",
-            width: "80px",
-            marginLeft: "0",
-          }}
-        />
-      </div>
+    <>
+      <Helmet>
+        <title>Høst Tur Foto | Cecilie Monsen Fotografi</title>
+        <meta name="description" content="Fotogalleri fra høstens stemning. En stille utforskning av naturen, lys og årstidens farger." />
+        <meta property="og:title" content="Høst Tur Foto" />
+        <meta property="og:description" content="En stille utforskning av naturen og høstens stemning." />
+      </Helmet>
+      <div className="container py-4">
 
-      {/* Masonry gallery */}
-      <motion.div
-        className="masonry"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.1 }}
-      >
-        {høstTurImages.map((img, i) => (
-          <motion.figure
-            key={i}
-            className={`img-card ${
-              img.size ? `size-${img.size.toLowerCase()}` : ""
-            }`}
-            variants={itemVariants}
-            whileTap={{ scale: 0.99 }}
-            onClick={() => open(i)}
-          >
-            <img src={img.src} alt={img.alt} loading="lazy" />
-          </motion.figure>
-        ))}
-      </motion.div>
+        {/* ===== HEADER ===== */}
+        <section className={styles.intro}>
+          <p className={`${styles.sectionLabel} ${styles.mono}`}>Foto · Natur</p>
+          <h1 className={styles.introTitle}>Høst tur</h1>
+          <p className={styles.introText}>
+            Denne serien er en stille utforskning av naturen og årstidens
+            stemning. Jeg har alltid elsket høsten — den dempede varmen,
+            teksturene, luften som føles både rolig og levende. Hvert bilde,
+            enten det er stillestående eller i bevegelse, fanger et flyktig
+            øyeblikk: lys gjennom løv, pust i den kalde luften, et hint av
+            forandring.
+          </p>
+          <hr className={styles.introRule} />
+        </section>
 
-      {/* Lightbox */}
-      <AnimatePresence>
-        {active !== null && høstTurImages[active] && (
-          <motion.div
-            className="lightbox-backdrop"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={close}
-          >
-            <motion.div
-              className="lightbox-content"
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 10, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
+        {/* Masonry gallery */}
+        <motion.div
+          className="masonry"
+          variants={containerVariants}
+          initial="hidden"
+          animate="show"
+          key={visibleCount}
+        >
+          {visibleImages.map((img, i) => {
+            const originalIndex = høstTurImages.indexOf(img);
+            return (
+              <motion.figure
+                key={originalIndex}
+                className={`img-card ${
+                  img.size ? `size-${img.size.toLowerCase()}` : ""
+                }`}
+                variants={itemVariants}
+                whileTap={{ scale: 0.99 }}
+                onClick={() => open(originalIndex)}
+              >
+                <img src={img.src} alt={img.alt} loading="lazy" />
+              </motion.figure>
+            );
+          })}
+        </motion.div>
+
+        {/* Last mer knapp */}
+        {visibleCount < høstTurImages.length && (
+          <div className="text-center my-5">
+            <button
+              onClick={loadMore}
+              className={`${styles.loadMoreBtn} ${styles.mono}`}
             >
-              <img
-                src={høstTurImages[active].src}
-                alt={høstTurImages[active].alt}
-                className="modal-image"
-              />
-              <div className="lightbox-ui">
-                <button
-                  className="btn btn-dark rounded-pill px-3"
-                  onClick={prev}
-                >
-                  ‹
-                </button>
-                <button
-                  className="btn btn-outline-light rounded-pill px-3"
-                  onClick={close}
-                >
-                  Lukk
-                </button>
-                <button
-                  className="btn btn-dark rounded-pill px-3"
-                  onClick={next}
-                >
-                  ›
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
+              Last mer ({høstTurImages.length - visibleCount} gjenstår)
+            </button>
+          </div>
         )}
-      </AnimatePresence>
-    </div>
+
+        {/* Lightbox */}
+        <AnimatePresence>
+          {active !== null && høstTurImages[active] && (
+            <motion.div
+              className="lightbox-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={close}
+            >
+              <motion.div
+                className="lightbox-content"
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: 10, opacity: 0 }}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <img
+                  src={høstTurImages[active].src}
+                  alt={høstTurImages[active].alt}
+                  className="modal-image"
+                />
+                <div className="lightbox-ui">
+                  <button className={`${styles.lightboxBtn} ${styles.mono}`} onClick={prev}>‹</button>
+                  <button className={`${styles.lightboxBtnOutline} ${styles.mono}`} onClick={close}>Lukk</button>
+                  <button className={`${styles.lightboxBtn} ${styles.mono}`} onClick={next}>›</button>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </>
   );
 }

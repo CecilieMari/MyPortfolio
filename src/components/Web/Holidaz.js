@@ -4,88 +4,78 @@ import "bootstrap/dist/css/bootstrap.min.css";
 function Holidaz() {
   return (
     <div className={styles.webContainer}>
-      {/* Header med samme stil som høstTur */}
-      <div className="magazine-header py-4 mb-4">
-        <h2
-          className="display-4 fw-light mb-3 lh-sm magazine-title"
-          style={{
-            letterSpacing: "0.02em",
-            borderLeft: "6px solid #222",
-            paddingLeft: "1rem",
-            fontFamily: "Georgia, serif",
-          }}
-        >
-          Holidaze
-        </h2>
-        <p
-          className="lead text-secondary magazine-intro"
-          style={{
-            maxWidth: "700px",
-            margin: "0.5rem 0 0 0",
-            fontStyle: "italic",
-            fontFamily: "Georgia, serif",
-          }}
-        >
-          Holidaze er en moderne plattform for bestilling av overnatting, bygget
-          med React og Noroff Holidaze API. Nettsiden lar brukere bla gjennom og
-          booke overnattingssteder, mens registrerte verter kan opprette,
-          redigere og administrere sine egne oppføringer. Målet med prosjektet
-          var å utvikle en fullverdig frontend-applikasjon som integrerer
-          brukerautentisering, dynamiske API-data og responsivt design.
-        </p>
-        <hr
-          className="my-4"
-          style={{
-            borderTop: "2px solid #222",
-            width: "80px",
-            marginLeft: "0",
-          }}
-        />
-      </div>
+      <div className={`container-fluid ${styles.contentWrap}`}>
 
-      {/* Video seksjon - samme som home.js */}
-      <section className={styles.videoSection}>
-        <video className={styles.fullWidthVideo}
-          autoPlay
-          muted
-          loop
-          playsInline
-        >
-          <source src="/video/holidaz.mp4" type="video/mp4" />
-          Your browser does not support the video tag.
-        </video>
-      </section>
+        {/* ===== HEADER ===== */}
+        <section className={styles.intro}>
+          <div>
+            <p className={`${styles.sectionLabel} ${styles.mono}`}>01 · Prosjekt</p>
+            <h1 className={styles.introTitle}>Holidaze</h1>
+            <p className={styles.introText}>
+              Holidaze er en moderne plattform for bestilling av overnatting, bygget
+              med React og Noroff Holidaze API. Nettsiden lar brukere bla gjennom og
+              booke overnattingssteder, mens registrerte verter kan opprette,
+              redigere og administrere sine egne oppføringer. Målet med prosjektet
+              var å utvikle en fullverdig frontend-applikasjon som integrerer
+              brukerautentisering, dynamiske API-data og responsivt design.
+            </p>
 
-      {/* Linker på rad */}
-      <div className="container-fluid">
-        <div className="row justify-content-center">
-          <div className="col-lg-10 col-xl-8">
-            <div className={styles.projectLinks}>
-              <div className={styles.linkItem}>
-                <span className={styles.linkLabel}>Github: </span>
-                <a
-                  href="https://github.com/CecilieMari/Project-Exam-2.git"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.projectLink}
-                >
-                  https://github.com/CecilieMari/Project-Exam-2.git
-                </a>
-              </div>
-              <div className={styles.linkItem}>
-                <span className={styles.linkLabel}>Live demo: </span>
-                <a
-                  href="https://project-exam-holidaze.netlify.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.projectLink}
-                >
-                  https://project-exam-holidaze.netlify.app/
-                </a>
-              </div>
+            {/* Teknologi-tags */}
+            <div className={styles.teknologiList}>
+              {["React", "Noroff API", "Bootstrap", "Responsive Design", "Autentisering"].map((tek) => (
+                <span key={tek} className={`${styles.teknologiTag} ${styles.mono}`}>{tek}</span>
+              ))}
+            </div>
+
+            {/* Lenker */}
+            <div className={styles.linkRow}>
+              <a
+                href="https://github.com/CecilieMari/Project-Exam-2.git"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${styles.linkBtn} ${styles.mono}`}
+              >
+                GitHub <span className={styles.arrow}>→</span>
+              </a>
+              <a
+                href="https://project-exam-holidaze.netlify.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${styles.linkBtn} ${styles.linkBtnPrimary} ${styles.mono}`}
+              >
+                Live demo <span className={styles.arrow}>→</span>
+              </a>
             </div>
           </div>
-        </div>
+        </section>
+
+        {/* ===== VIDEO I VIEWFINDER ===== */}
+        <section className={styles.videoSection}>
+          <div className={styles.videoFrame}>
+            <span className={`${styles.corner} ${styles.cornerTl}`}></span>
+            <span className={`${styles.corner} ${styles.cornerTr}`}></span>
+            <span className={`${styles.corner} ${styles.cornerBl}`}></span>
+            <span className={`${styles.corner} ${styles.cornerBr}`}></span>
+            <div className={`${styles.exif} ${styles.exifTopLeft} ${styles.mono}`}>
+              <span className={styles.recDot}></span>HOLIDAZE · REACT
+            </div>
+            <div className={`${styles.exif} ${styles.exifBottomRight} ${styles.mono}`}>
+              PROJECT EXAM 2
+            </div>
+            <video
+              className={styles.fullWidthVideo}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            >
+              <source src="/video/holidaz.mp4" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </section>
+
       </div>
     </div>
   );

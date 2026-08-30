@@ -1,110 +1,365 @@
-.webContainer {
-    padding: 4rem 9rem;
+/* ============================================
+   LEGG TIL I Web.module.css
+   (behold det du har fra før, lim dette på slutten)
+============================================ */
+
+.mono {
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-/* Video styling - samme som home.js */
+.webContainer {
+  padding-bottom: 80px;
+}
+
+.contentWrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.sectionLabel {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  color: var(--sage);
+  margin-bottom: 12px;
+}
+
+/* ===== INTRO ===== */
+.intro {
+  padding: 48px 0 40px;
+}
+
+.introTitle {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  line-height: 1.1;
+  margin: 0 0 20px;
+  color: var(--ink);
+}
+
+.introText {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  color: #5b5e51;
+  max-width: 56ch;
+  line-height: 1.7;
+  margin: 0 0 24px;
+}
+
+/* ===== TEKNOLOGI TAGS ===== */
+.teknologiList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+  margin-top: 16px;
+}
+
+.teknologiTag {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+  border: 1px solid var(--sage);
+  border-radius: 2px;
+  padding: 6px 12px;
+  background: transparent;
+}
+
+/* ===== LENKE-KNAPPER ===== */
+.linkRow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.linkBtn {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  padding: 12px 22px;
+  border-radius: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  transition: transform 0.2s ease;
+  width: fit-content;  /* ← legg til denne */
+}
+
+.linkBtn:hover {
+  transform: translateY(-2px);
+  color: var(--ink);
+}
+
+.linkBtnPrimary {
+  background: var(--ink);
+  color: var(--paper) !important;
+}
+.linkBtnPrimary:hover {
+  color: var(--paper) !important;
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform 0.2s ease;
+}
+.linkBtn:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* ===== VIDEO I VIEWFINDER ===== */
 .videoSection {
-    position: relative;
-    width: 100%;
-    height: 60vh;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 3rem 0 5rem 0;
+  padding-bottom: 48px;
+}
+
+.browserShell {
+  width: min(100%, 680px);
+  margin: 0 auto;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.browserBar {
+  display: none;
+}
+
+.browserDots {
+  display: none;
+}
+
+.dotRed,
+.dotYellow,
+.dotGreen {
+  display: none;
+}
+
+.browserAddress {
+  display: none;
+}
+
+.videoFrame {
+  position: relative;
+  width: min(100%, 680px);
+  aspect-ratio: 16 / 8;
+  overflow: hidden;
+  background: transparent;
+  border-radius: 0;
+  margin: 0;
+  box-sizing: border-box;
+  border: 0;
 }
 
 .fullWidthVideo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    position: absolute;
-    top: 0;
-    left: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: transparent;
 }
 
-/* Project links styling */
-.projectLinks {
-    display: flex;
-    justify-content: space-between;
-    gap: 2rem;
-    margin: 2rem 0;
-    padding: 1.5rem;
-    background-color: #f8f9fa;
-    border-radius: 8px;
+.corner {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--paper);
+  opacity: 0.85;
+  z-index: 2;
+}
+.cornerTl { top: 14px; left: 14px; border-right: none; border-bottom: none; }
+.cornerTr { top: 14px; right: 14px; border-left: none; border-bottom: none; }
+.cornerBl { bottom: 14px; left: 14px; border-right: none; border-top: none; }
+.cornerBr { bottom: 14px; right: 14px; border-left: none; border-top: none; }
+
+.exif {
+  position: absolute;
+  color: var(--paper);
+  font-size: 0.6rem;
+  z-index: 2;
+}
+.exifTopLeft { top: 22px; left: 22px; }
+.exifBottomRight { bottom: 22px; right: 22px; text-align: right; }
+
+.recDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--mauve);
+  margin-right: 5px;
+  vertical-align: middle;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
 }
 
-.linkItem {
-    flex: 1;
-    text-align: left;
+/* removed conflicting override so frame stays centered and same size as video */
+
+/* ============================================
+   STENE MATGLEDE SPLIT LAYOUT
+   legg til på slutten av Web.module.css
+============================================ */
+
+.reelsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+  padding-bottom: 80px;
 }
 
-.linkLabel {
-    font-weight: 600;
-    color: #333;
-    font-family: 'Georgia', serif;
+/* Split: video + tekst side om side */
+.reelSplit {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  border-top: 1px solid var(--mist);
+  padding-top: 48px;
+  align-items: center;
+}
+@media (min-width: 760px) {
+  .reelSplit {
+    grid-template-columns: 1fr 1.4fr;
+    gap: 56px;
+  }
+  /* Annenhver: tekst til venstre, video til høyre */
+  .reelSplitReverse {
+    grid-template-columns: 1.4fr 1fr;
+  }
+  .reelSplitReverse .reelText {
+    order: -1;
+  }
 }
 
-.projectLink {
-    color: #0066cc;
-    text-decoration: none;
-    word-break: break-all;
-    transition: color 0.3s ease;
+/* Video-ramme — Instagram 9:16 format */
+.reelVideoFrame {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--ink);
 }
 
-.projectLink:hover {
-    color: #004499;
-    text-decoration: underline;
+.reelVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-/* Responsive design */
-@media (max-width: 1200px) {
-    .webContainer {
-        padding: 3rem 4rem;
-    }
-    
-    .videoSection {
-        height: 50vh;
-    }
+/* Tekst-del */
+.reelText {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-@media (max-width: 768px) {
-    .webContainer {
-        padding: 2rem 1rem;
-    }
-    
-    .videoSection {
-        height: 40vh;
-        margin: 2rem 0 3rem 0;
-    }
-
-    .projectLinks {
-        flex-direction: column;
-        gap: 1rem;
-        text-align: center;
-    }
-
-    .linkItem {
-        text-align: center;
-    }
-
-    .projectLink {
-        font-size: 0.9rem;
-    }
+.reelTittel {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.2;
 }
 
-@media (max-width: 480px) {
-    .videoSection {
-        height: 35vh;
-        margin: 1.5rem 0 2rem 0;
-    }
-
-    .projectLinks {
-        padding: 1rem;
-        margin: 1.5rem 0;
-    }
-
-    .projectLink {
-        font-size: 0.8rem;
-    }
+.reelBeskrivelse {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  color: #5b5e51;
+  line-height: 1.7;
+  max-width: 42ch;
+  margin: 0;
 }
+
+.prosjektNummer {
+  font-size: 0.65rem;
+  color: var(--mauve);
+  letter-spacing: 0.2em;
+  margin-bottom: 8px;
+}
+
+.clientSection {
+  border-top: 1px solid var(--mist);
+  padding-top: 48px;
+  padding-bottom: 28px;
+}
+
+.clientTitle {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin: 0 0 16px;
+  color: var(--ink);
+}
+
+.clientText {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  color: #5b5e51;
+  line-height: 1.7;
+  max-width: 70ch;
+  margin: 0 0 12px;
+}
+
+.ctaText {
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--ink);
+  margin: 8px 0 0;
+}
+
+.serviceList {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.serviceItem {
+  border-top: 1px solid var(--mist);
+  padding-top: 14px;
+}
+
+.serviceTitle {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  font-size: 1.05rem;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+
+.reelPlaceholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, var(--sage) 0%, var(--ink) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reelMeta {
+  color: var(--paper);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+}
+
